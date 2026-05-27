@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expiration Monitoring | Cemetery Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/expiration-monitoring.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <!-- SIDEBAR (static) – use the same sidebar as other admin pages -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand"><i class="fas fa-tree"></i> <span>Cemetery Management System</span></div>
+            </div>
+            <div class="sidebar-nav">
+                <a href="dashboard_admin.php" class="nav-item"><span class="icon">📊</span> <span>Dashboard</span></a>
+                <a href="lot-management.html" class="nav-item"><span class="icon">🗺️</span> <span>Lot Management</span></a>
+                <a href="decedent-records.html" class="nav-item"><span class="icon">📜</span> <span>Decedent Records</span></a>
+                <a href="burial-scheduling.html" class="nav-item"><span class="icon">📅</span> <span>Burial Scheduling</span></a>
+                <a href="cremation-management.html" class="nav-item"><span class="icon">🔥</span> <span>Cremation Management</span></a>
+                <a href="expiration-monitoring.html" class="nav-item active"><span class="icon">⏰</span> <span>Expiration Monitoring</span></a>
+                <a href="payments.html" class="nav-item"><span class="icon">💰</span> <span>Payment Recording</span></a>
+                <a href="forecast.html" class="nav-item"><span class="icon">📈</span> <span>Capacity Forecasting</span></a>
+                <a href="reports.html" class="nav-item"><span class="icon">📄</span> <span>Reports</span></a>
+                <a href="user-management.html" class="nav-item admin-only"><span class="icon">👥</span> <span>User Management</span></a>
+                <a href="ai.html" class="nav-item admin-only"><span class="icon">🤖</span> <span>AI Configuration</span></a>
+                <a href="audit.html" class="nav-item admin-only"><span class="icon">📋</span> <span>Audit Logs</span></a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-chip">
+                    <i class="fas fa-user"></i>
+                    <div><span id="sidebarUserName">Admin User</span><small id="sidebarUserRole">Administrator</small></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="top-left">
+                    <button class="hamburger" id="toggleSidebar"><i class="fas fa-bars"></i></button>
+                    <h3 id="pageTitle">Expiration Monitoring</h3>
+                </div>
+                <div class="user-info">
+                    <div class="notification-icon" id="notificationIcon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                    </div>
+                    <div class="profile">
+                        <div class="profile-avatar" id="userAvatar"><i class="fas fa-user-tie"></i></div>
+                        <div class="profile-text">
+                            <div class="user-name" id="userName">Admin User</div>
+                            <div class="user-role" id="userRole">Administrator</div>
+                        </div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <!-- Alert count cards -->
+                <div class="alert-stats-row">
+                    <div class="alert-card critical">
+                        <div class="alert-icon"><i class="fas fa-exclamation-circle"></i></div>
+                        <div class="alert-info">
+                            <div class="alert-value" id="criticalCount">0</div>
+                            <div class="alert-label">Expiring within 30 days</div>
+                        </div>
+                    </div>
+                    <div class="alert-card warning">
+                        <div class="alert-icon"><i class="fas fa-clock"></i></div>
+                        <div class="alert-info">
+                            <div class="alert-value" id="warningCount">0</div>
+                            <div class="alert-label">Expiring within 60 days</div>
+                        </div>
+                    </div>
+                    <div class="alert-card info">
+                        <div class="alert-icon"><i class="fas fa-calendar-week"></i></div>
+                        <div class="alert-info">
+                            <div class="alert-value" id="infoCount">0</div>
+                            <div class="alert-label">Expiring within 90 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">All Expiring Lots</button>
+                    <button class="filter-btn" data-filter="30">Within 30 days</button>
+                    <button class="filter-btn" data-filter="60">Within 60 days</button>
+                    <button class="filter-btn" data-filter="90">Within 90 days</button>
+                    <button class="filter-btn" data-filter="renewed">Recently Renewed</button>
+                </div>
+
+                <!-- Lots table -->
+                <div class="table-container">
+                    <table class="data-table" id="expirationTable">
+                        <thead>
+                            <tr>
+                                <th>Lot Number</th>
+                                <th>Section</th>
+                                <th>Type</th>
+                                <th>Lease Start Date</th>
+                                <th>Lease End Date</th>
+                                <th>Days Remaining</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr><td colspan="8">Loading lots...</td><tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Renew Modal -->
+    <div id="renewModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Renew Lease</h3>
+            <form id="renewForm">
+                <input type="hidden" id="renewLotId">
+                <div class="form-group">
+                    <label>Lot Number</label>
+                    <input type="text" id="renewLotNumber" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Current End Date</label>
+                    <input type="text" id="renewEndDate" readonly>
+                </div>
+                <div class="form-group">
+                    <label>New Lease Duration (years)</label>
+                    <select id="renewDuration" required>
+                        <option value="1">1 year</option>
+                        <option value="3">3 years</option>
+                        <option value="5">5 years</option>
+                        <option value="10">10 years</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Renewal Fee ($)</label>
+                    <input type="number" id="renewFee" required placeholder="Enter fee amount">
+                </div>
+                <button type="submit" class="btn-save">Confirm Renewal</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/expiration-monitoring.js"></script>
+    <script>
+        // Sidebar toggle
+        const toggleBtn = document.getElementById('toggleSidebar');
+        const sidebar = document.querySelector('.sidebar');
+        if (toggleBtn && sidebar) {
+            toggleBtn.addEventListener('click', () => sidebar.classList.toggle('collapsed'));
+        }
+    </script>
+</body>
+</html>

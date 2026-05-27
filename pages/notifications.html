@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | Cemetery Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/notifications.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><div class="brand"><i class="fas fa-tree"></i> <span>Cemetery Management System</span></div></div>
+            <div class="sidebar-nav">
+                <a href="dashboard_admin.php" class="nav-item"><span class="icon">📊</span> <span>Dashboard</span></a>
+                <a href="lot-management.html" class="nav-item"><span class="icon">🗺️</span> <span>Lot Management</span></a>
+                <a href="decedent-records.html" class="nav-item"><span class="icon">📜</span> <span>Decedent Records</span></a>
+                <a href="burial-scheduling.html" class="nav-item"><span class="icon">📅</span> <span>Burial Scheduling</span></a>
+                <a href="cremation-management.html" class="nav-item"><span class="icon">🔥</span> <span>Cremation Management</span></a>
+                <a href="expiration-monitoring.html" class="nav-item"><span class="icon">⏰</span> <span>Expiration Monitoring</span></a>
+                <a href="payments.html" class="nav-item"><span class="icon">💰</span> <span>Payment Recording</span></a>
+                <a href="forecast.html" class="nav-item"><span class="icon">📈</span> <span>Capacity Forecasting</span></a>
+                <a href="reports.html" class="nav-item"><span class="icon">📄</span> <span>Reports</span></a>
+                <a href="user-management.html" class="nav-item admin-only"><span class="icon">👥</span> <span>User Management</span></a>
+                <a href="ai.html" class="nav-item admin-only"><span class="icon">🤖</span> <span>AI Configuration</span></a>
+                <a href="audit.html" class="nav-item admin-only"><span class="icon">📋</span> <span>Audit Logs</span></a>
+                <a href="notifications.html" class="nav-item active"><span class="icon">🔔</span> <span>Notifications</span></a>
+            </div>
+            <div class="sidebar-footer"><div class="user-chip"><i class="fas fa-user"></i><div><span id="sidebarUserName">Admin</span><small id="sidebarUserRole">Administrator</small></div></div></div>
+        </aside>
+        <main class="main-content">
+            <div class="top-bar"><div class="top-left"><button class="hamburger" id="toggleSidebar"><i class="fas fa-bars"></i></button><h3>Notifications</h3></div>
+                <div class="user-info"><div class="notification-icon"><i class="fas fa-bell"></i><span class="notification-badge">3</span></div>
+                    <div class="profile"><div class="profile-avatar"><i class="fas fa-user-tie"></i></div><div class="profile-text"><div class="user-name" id="userName">Admin</div><div class="user-role" id="userRole">Administrator</div></div></div>
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+            </div>
+            <div class="content-area">
+                <div class="stats-row"><div class="stat-card"><div class="stat-title">Unread</div><div class="stat-value" id="unreadCount">0</div><div class="stat-sub">New alerts</div></div>
+                    <div class="stat-card"><div class="stat-title">Total</div><div class="stat-value" id="totalCount">0</div><div class="stat-sub">All notifications</div></div>
+                </div>
+                <div class="notifications-list" id="notificationsList"></div>
+            </div>
+        </main>
+    </div>
+    <script src="../assets/js/notifications.js"></script>
+    <script>const toggleBtn=document.getElementById('toggleSidebar'),sidebar=document.querySelector('.sidebar');if(toggleBtn&&sidebar)toggleBtn.addEventListener('click',()=>sidebar.classList.toggle('collapsed'));</script>
+</body>
+</html>
